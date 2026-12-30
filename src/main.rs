@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use anyhow::Result;
 use crossterm::terminal;
-use fishtank::app::App;
+use fishtank::app::{App, Logbook};
 use fishtank::cli::Invocation;
 use fishtank::closing;
 use fishtank::color_depth::ColorDepth;
@@ -47,6 +47,7 @@ fn main() -> ExitCode {
     let mut terminal = ratatui::init();
     let asked = terminal_events::ask_for_key_releases();
     let result = run(&mut terminal, &mut app);
+    Logbook::close(&app);
     let saved = app.persist_and_wait();
     terminal_events::stop_asking_for_key_releases(asked);
     if let Err(error) = ratatui::try_restore() {
@@ -72,6 +73,7 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<()> {
     let events = TerminalEvents::listen();
     let mut last_tick = Instant::now();
     let depth = ColorDepth::of_this_terminal();
+    let mut logbook = Logbook::open(app);
 
     loop {
         let tick_duration = Duration::from_secs_f32(1.0 / app.settings.fps);
@@ -81,6 +83,7 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<()> {
         while let Some(news) = heard {
             match news {
                 Heard::Event(event) => {
+                    Logbook::heard(&event);
                     app.handle_input(event);
                 }
                 Heard::Quiet => break,
@@ -99,6 +102,7 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<()> {
             app.draw(f);
             depth.fit(f.buffer_mut());
         })?;
+        logbook.follow(app);
         app.persist_if_due();
 
         if !app.running || closing::requested() {

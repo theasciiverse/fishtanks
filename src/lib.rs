@@ -17,6 +17,7 @@ pub mod ledger;
 pub mod loot;
 pub mod names;
 pub mod restore;
+pub mod session_log;
 pub mod settings;
 pub mod sprite;
 pub mod tank;

@@ -56,6 +56,7 @@ mod dungeon;
 mod heaven;
 mod input;
 mod lessons;
+mod log;
 mod money;
 mod naming;
 mod oddities;
@@ -68,6 +69,7 @@ mod zen;
 
 pub use cheats::Launch;
 pub use lessons::{LESSON_STREAK, Lessons};
+pub use log::Logbook;
 pub use snapshot::{
     FIRST_FISH, FIRST_TANK_NAME, SAVE_VERSION, STARTING_CASH, STARTING_FOOD, SaveFile,
 };
