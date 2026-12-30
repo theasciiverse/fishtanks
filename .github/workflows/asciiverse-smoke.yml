@@ -1,3 +1,4 @@
+# Asciiverse smoke test (by hand with a tag)
 # Installs a release through av on the six machines hub's smoke test uses,
 # starts it and plays a little, before the title is in the public catalog.
 # By hand: -f tag=v1.6.2-av.1

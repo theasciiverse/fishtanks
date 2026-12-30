@@ -1,3 +1,4 @@
+# Asciiverse release workflow (tag *-av.* or by hand with a tag)
 # Builds Fishtanks for the Asciiverse catalog: one archive per target, named
 # fishtanks-<target>.tar.gz (Linux, macOS) or .zip (Windows), plus a SHA256SUMS file,
 # attached to a GitHub release (hub/catalog/SCHEMA.md, release.source = "github").
