@@ -23,7 +23,6 @@ pub mod tanks;
 pub mod terminal_events;
 pub mod testing;
 pub mod ui;
-pub mod update;
 pub mod util;
 pub mod vault;
 pub mod void_ritual;

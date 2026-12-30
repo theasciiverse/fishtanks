@@ -180,7 +180,6 @@ impl App {
             day_clock,
             persistence: _,
             zen: _,
-            newer_release: _,
             lessons,
             casino,
             dungeon,
@@ -271,7 +270,6 @@ impl App {
             day_clock: save.day_clock,
             persistence: None,
             zen: false,
-            newer_release: false,
             lessons: save.lessons,
             casino: crate::casino::Casino {
                 on_the_table: Vec::new(),

@@ -58,7 +58,6 @@ mod input;
 mod lessons;
 mod money;
 mod naming;
-mod news;
 mod oddities;
 mod persistence;
 mod room;
@@ -149,7 +148,6 @@ pub struct App {
     day_clock: DayClock,
     persistence: Option<Persistence>,
     zen: bool,
-    newer_release: bool,
     lessons: Lessons,
     pub casino: crate::casino::Casino,
     pub dungeon: crate::dungeon::Dungeon,

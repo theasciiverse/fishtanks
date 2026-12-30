@@ -10,7 +10,6 @@ use fishtank::cli::Invocation;
 use fishtank::closing;
 use fishtank::keyboard;
 use fishtank::terminal_events::{self, Heard, TerminalEvents};
-use fishtank::update::{self, Watch};
 use fishtank::vault::Vault;
 
 const FALLBACK_SIZE: (u16, u16) = (80, 24);
@@ -26,9 +25,7 @@ fn main() -> ExitCode {
             println!("{}", Invocation::version());
             return ExitCode::SUCCESS;
         }
-        Invocation::Update => return update::run(),
     };
-    update::sweep();
     let vault = match Vault::open(launch) {
         Ok(vault) => vault,
         Err(error) => {
@@ -36,7 +33,6 @@ fn main() -> ExitCode {
             return ExitCode::FAILURE;
         }
     };
-    let mut watch = Watch::start(&vault.path());
     let (width, height) = terminal::size().unwrap_or(FALLBACK_SIZE);
     let mut app = match App::open(launch, vault, width, height) {
         Ok(app) => app,
@@ -49,7 +45,7 @@ fn main() -> ExitCode {
     closing::listen();
     let mut terminal = ratatui::init();
     let asked = terminal_events::ask_for_key_releases();
-    let result = run(&mut terminal, &mut app, &mut watch);
+    let result = run(&mut terminal, &mut app);
     let saved = app.persist_and_wait();
     terminal_events::stop_asking_for_key_releases(asked);
     if let Err(error) = ratatui::try_restore() {
@@ -57,9 +53,6 @@ fn main() -> ExitCode {
     }
     if let Err(error) = saved {
         warn(format!("fishtank could not write its water down: {error}"));
-    }
-    if let Some(news) = watch.news() {
-        let _ = writeln!(io::stdout(), "{news}");
     }
     match result {
         Ok(()) => ExitCode::SUCCESS,
@@ -74,7 +67,7 @@ fn warn(message: impl Display) {
     let _ = writeln!(io::stderr(), "{message}");
 }
 
-fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App, watch: &mut Watch) -> Result<()> {
+fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<()> {
     let events = TerminalEvents::listen();
     let mut last_tick = Instant::now();
 
@@ -85,7 +78,9 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App, watch: &mut Watch
         let mut heard = Some(events.wait(timeout));
         while let Some(news) = heard {
             match news {
-                Heard::Event(event) => app.handle_input(event),
+                Heard::Event(event) => {
+                    app.handle_input(event);
+                }
                 Heard::Quiet => break,
                 Heard::Gone(None) => return Ok(()),
                 Heard::Gone(Some(error)) => return Err(error.into()),
@@ -96,10 +91,6 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App, watch: &mut Watch
         if last_tick.elapsed() >= tick_duration {
             app.tick();
             last_tick = Instant::now();
-        }
-
-        if watch.poll() {
-            app.announce_update();
         }
 
         terminal.draw(|f| app.draw(f))?;
