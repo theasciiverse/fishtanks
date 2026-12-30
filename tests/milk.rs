@@ -54,7 +54,7 @@ fn a_second_glass_is_a_second_stack_with_its_own_casts() {
         assert_eq!(status.stacks, 1);
         assert_eq!(status.casts_left, CASTS_PER_BUFF);
     }
-    tui.screen().expect_find("visual-calculus II: 5 casts");
+    tui.screen().expect_find("sharp-eyes II: 5 casts");
 }
 
 #[test]

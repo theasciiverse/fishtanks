@@ -223,10 +223,10 @@ fn the_last_word_opens_the_eye_for_good() {
 #[test]
 fn the_eye_closes_once_and_the_unlifed_are_born_again() {
     let (mut battle, eye) = against("The Great Eye");
-    battle.summon(eye, "Unborn", 1);
+    battle.summon(eye, "Unhatched", 1);
     let unborn = battle
         .side(Side::Foes)
-        .find(|&i| battle.fighters[i].name == "Unborn")
+        .find(|&i| battle.fighters[i].name == "Unhatched")
         .expect("summoned");
     battle.fighters[unborn]
         .traits

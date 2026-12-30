@@ -98,7 +98,7 @@ pub const ROWS: &[EnemySpec] = &[
         note: "",
     },
     EnemySpec {
-        name: "Tumor Puffer",
+        name: "Lumpy Puffer",
         floor: 6,
         rank: Rank::Common,
         hp: 90,
@@ -108,7 +108,7 @@ pub const ROWS: &[EnemySpec] = &[
         sprite: &[BLANK, row("(°o O o°)", "G"), BLANK],
         skills: &[],
         passives: &[Passive {
-            name: "Cysts",
+            name: "Blisters",
             about: "when beaten it bursts: poison 4 for three turns on every fish",
         }],
         traits: &[Trait::DeathPoison {

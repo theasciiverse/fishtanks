@@ -58,7 +58,7 @@ const CATHODE_ARRAY_DESCRIPTION: &str = "The body agrees to become a surface. Ea
 
 const RELAY_MAST_DESCRIPTION: &str = "A tower that agrees with another tower. What is decided in one tank is believed in the next, and no one asks who made the first decision. Bridges tanks.";
 
-const ANGLER_RIG_DESCRIPTION: &str = "It fishes without hunger, the only honest way to fish. The line goes down. Something always comes up. Neither party consents. Automates the fishing.";
+const ANGLER_RIG_DESCRIPTION: &str = "It fishes without hunger, the only honest way to fish. The line goes down. Something always comes up. Neither party was asked. Automates the fishing.";
 
 const INVERTER_COIL_SPRITE_LINES: &[&str] = &[
     "  -------",

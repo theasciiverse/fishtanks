@@ -46,10 +46,10 @@ impl MilkStatus {
 
     pub fn display_name(self) -> &'static str {
         match self {
-            MilkStatus::VisualCalculus => "visual-calculus",
-            MilkStatus::Volition => "volition",
-            MilkStatus::PhysicalInstrument => "physical-instrument",
-            MilkStatus::ReactionSpeed => "reaction-speed",
+            MilkStatus::VisualCalculus => "sharp-eyes",
+            MilkStatus::Volition => "patience",
+            MilkStatus::PhysicalInstrument => "strong-arms",
+            MilkStatus::ReactionSpeed => "quick-hands",
         }
     }
 }

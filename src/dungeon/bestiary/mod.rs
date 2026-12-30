@@ -185,7 +185,18 @@ pub fn all() -> impl Iterator<Item = &'static EnemySpec> {
     FLOORS.iter().flat_map(|floor| floor.iter())
 }
 
+const RENAMED: [(&str, &str); 4] = [
+    ("Tumor Puffer", "Lumpy Puffer"),
+    ("Umbilicus", "Tether"),
+    ("Unborn", "Unhatched"),
+    ("The Midwife", "The Broodkeeper"),
+];
+
 pub fn find(name: &str) -> Option<&'static EnemySpec> {
+    let name = RENAMED
+        .iter()
+        .find(|(upstream, _)| *upstream == name)
+        .map_or(name, |&(_, ours)| ours);
     all().find(|spec| spec.name.eq_ignore_ascii_case(name))
 }
 

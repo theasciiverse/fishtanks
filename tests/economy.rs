@@ -245,13 +245,13 @@ fn a_glass_of_fishing_milk_lasts_its_casts_and_not_a_second_longer() {
     tui.run("/consume blueberry milk");
     tui.tick_n((COFFEE_DURATION * DEFAULT_FPS) as usize * 3);
     assert!(
-        bar(&mut tui).contains("visual-calculus I: 5 casts"),
+        bar(&mut tui).contains("sharp-eyes I: 5 casts"),
         "a paused rod spends nothing"
     );
     for _ in 0..CASTS_PER_BUFF {
         land_a_cast(&mut tui);
     }
-    assert!(!bar(&mut tui).contains("visual-calculus"));
+    assert!(!bar(&mut tui).contains("sharp-eyes"));
 }
 
 const RIG_TICKS: usize = 600;
@@ -290,7 +290,7 @@ fn a_rig_spends_the_bait_it_is_helped_by_and_never_the_milk_it_is_not() {
     }
     let screen = bar(&mut tui);
     assert!(!screen.contains("baiting"), "{screen}");
-    assert!(screen.contains("visual-calculus I: 5 casts"), "{screen}");
+    assert!(screen.contains("sharp-eyes I: 5 casts"), "{screen}");
 }
 
 const FILM_SIZES: [(u16, u16); 4] = [(100, 30), (60, 18), (40, 14), (28, 10)];

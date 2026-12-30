@@ -32,10 +32,10 @@ pub const ROWS: &[EnemySpec] = &[
         traits: &[Trait::Hollow],
         loot: &[],
         variant_of: None,
-        note: "The skin of an unlifed fish, kept for whoever comes back next. Proposed as a new unfish too (see the plan).",
+        note: "The skin of an unlifed fish, kept for whoever comes back next.",
     },
     EnemySpec {
-        name: "Unborn",
+        name: "Unhatched",
         floor: 10,
         rank: Rank::Common,
         hp: 90,
@@ -61,7 +61,7 @@ pub const ROWS: &[EnemySpec] = &[
         traits: &[Trait::Rebirth],
         loot: &[],
         variant_of: None,
-        note: "Something curled in a caul, not finished.",
+        note: "Something curled in an egg, not finished.",
     },
     EnemySpec {
         name: "Dreamer",
@@ -118,7 +118,7 @@ pub const ROWS: &[EnemySpec] = &[
         note: "The new god, a little of it at a time.",
     },
     EnemySpec {
-        name: "Umbilicus",
+        name: "Tether",
         floor: 10,
         rank: Rank::Common,
         hp: 80,
@@ -135,7 +135,7 @@ pub const ROWS: &[EnemySpec] = &[
         }],
         passives: &[Passive {
             name: "Rooted",
-            about: "its cord comes out of the dark; it never dodges",
+            about: "its line comes out of the dark; it never dodges",
         }],
         traits: &[Trait::Rooted, Trait::NeverBites],
         loot: &[],
@@ -232,7 +232,7 @@ pub const ROWS: &[EnemySpec] = &[
             },
             Passive {
                 name: "Hatch",
-                about: "if it lives three turns, it becomes two Unborn",
+                about: "if it lives three turns, it becomes two Unhatched",
             },
         ],
         traits: &[
@@ -247,7 +247,7 @@ pub const ROWS: &[EnemySpec] = &[
         note: "",
     },
     EnemySpec {
-        name: "The Midwife",
+        name: "The Broodkeeper",
         floor: 10,
         rank: Rank::Elite,
         hp: 500,
@@ -261,17 +261,17 @@ pub const ROWS: &[EnemySpec] = &[
         ],
         skills: &[
             EnemySkill {
-                name: "Deliver",
+                name: "Call the Brood",
                 cost: 2,
                 reach: Reach::Me,
                 effects: &[Effect::Summon {
-                    enemy: "Unborn",
+                    enemy: "Unhatched",
                     count: 1,
                 }],
-                about: "an Unborn joins",
+                about: "an Unhatched joins",
             },
             EnemySkill {
-                name: "Cut the Cord",
+                name: "Cut the Line",
                 cost: 3,
                 reach: Reach::OneFoe,
                 effects: &[Effect::skill(30)],

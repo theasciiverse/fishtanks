@@ -51,8 +51,8 @@ run /consume blueberry milk
 run /consume honey milk
 run /consume matcha milk
 run /consume milk
-expect visual-calculus
-expect volition
-expect reaction-speed
-expect physical-instrument
+expect sharp-eyes
+expect patience
+expect quick-hands
+expect strong-arms
 snap One glass of each: four buffs, one milk apiece

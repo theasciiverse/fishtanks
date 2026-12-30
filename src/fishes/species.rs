@@ -478,7 +478,7 @@ impl Sin {
 
     pub fn name(self) -> &'static str {
         match self {
-            Sin::Lust => "Lust",
+            Sin::Lust => "Longing",
             Sin::Gluttony => "Gluttony",
             Sin::Greed => "Greed",
             Sin::Sloth => "Sloth",
@@ -530,7 +530,7 @@ const CASH_FLAVOUR: Flavour = Flavour {
     card_color: Tint::Fixed(LIGHT_RED),
     favorite_color: Some(GOLD),
     fortune: Some(Fortune::Golden),
-    favorite_quote: Some("Gonna be, gonna be golden"),
+    favorite_quote: Some("Every scale a coin, glub"),
     sin: Some(Sin::Greed),
     delicious: Some("Yes."),
     has_seen_the_sky: true,
