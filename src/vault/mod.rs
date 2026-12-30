@@ -1,3 +1,5 @@
+use std::env;
+use std::ffi::OsString;
 use std::fmt;
 use std::fs::{self, File, OpenOptions, TryLockError};
 use std::io::{self, Write};
@@ -12,11 +14,15 @@ mod crypt;
 mod scribe;
 mod seal;
 
+use crypt::CRYPT_EXTENSION;
+
 pub use crypt::{Burial, Crypt, CryptSeal};
 pub use scribe::{Letter, Scribe};
 pub use seal::Seal;
 
-const APP_DIR: &str = "fishtank";
+const APP_DIR: &str = "fishtanks";
+const UPSTREAM_DIR: &str = "fishtank";
+const IMPORT_DIR: &str = "fishtanks.import";
 const PLAYER_SLOT: &str = "fishtank";
 const DEBUG_SLOT: &str = "debug";
 const SAVE_EXTENSION: &str = "ron";
@@ -121,7 +127,10 @@ pub struct Vault {
 
 impl Vault {
     pub fn open(launch: Launch) -> Result<Self, VaultError> {
-        let home = dirs::data_dir().ok_or(VaultError::NoHome)?;
+        let home = state_home(cfg!(windows), |name| env::var_os(name)).ok_or(VaultError::NoHome)?;
+        if let Some(upstream) = dirs::data_dir() {
+            import(&upstream.join(UPSTREAM_DIR), &home)?;
+        }
         Self::open_in(home.join(APP_DIR), launch)
     }
 
@@ -187,6 +196,38 @@ impl Vault {
         self.dir
             .join(format!("{}.{label}.{SAVE_EXTENSION}", self.slot))
     }
+}
+
+pub fn state_home(windows: bool, var: impl Fn(&str) -> Option<OsString>) -> Option<PathBuf> {
+    let var = |name| {
+        var(name)
+            .filter(|value| !value.is_empty())
+            .map(PathBuf::from)
+    };
+    var("XDG_STATE_HOME").or_else(|| match windows {
+        true => var("LOCALAPPDATA"),
+        false => var("HOME").map(|home| home.join(".local").join("state")),
+    })
+}
+
+pub fn import(upstream: &Path, home: &Path) -> io::Result<()> {
+    let ours = home.join(APP_DIR);
+    if ours.exists() || !upstream.is_dir() {
+        return Ok(());
+    }
+    let scratch = home.join(IMPORT_DIR);
+    let _ = fs::remove_dir_all(&scratch);
+    fs::create_dir_all(&scratch)?;
+    for entry in fs::read_dir(upstream)? {
+        let path = entry?.path();
+        let kept = path
+            .extension()
+            .is_some_and(|extension| extension == SAVE_EXTENSION || extension == CRYPT_EXTENSION);
+        if let (true, Some(name)) = (kept, path.file_name()) {
+            fs::copy(&path, scratch.join(name))?;
+        }
+    }
+    fs::rename(&scratch, &ours)
 }
 
 pub fn read_save(path: &Path) -> Result<Opened, ReadError> {

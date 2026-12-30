@@ -379,3 +379,59 @@ fn a_save_that_cannot_be_written_shows_unsaved_until_it_can() {
     assert!(tui.app.persist_and_wait().is_ok());
     tui.screen().expect_absent(UNSAVED);
 }
+
+#[test]
+fn the_game_keeps_its_files_in_the_state_folder() {
+    let home = |windows, set: &[(&str, &str)]| {
+        vault::state_home(windows, |name| {
+            set.iter()
+                .find(|(named, _)| *named == name)
+                .map(|(_, value)| value.into())
+        })
+    };
+    let there = |folder: &str| Some(PathBuf::from(folder));
+    let user = ("HOME", "/home/player");
+    let local = ("LOCALAPPDATA", "C:/Local");
+    assert_eq!(home(false, &[user]), there("/home/player/.local/state"));
+    assert_eq!(home(true, &[user, local]), there("C:/Local"));
+    assert_eq!(
+        home(false, &[user, ("XDG_STATE_HOME", "/state")]),
+        there("/state")
+    );
+    assert_eq!(
+        home(false, &[user, ("XDG_STATE_HOME", "")]),
+        there("/home/player/.local/state")
+    );
+    assert_eq!(home(true, &[user]), None);
+}
+
+#[test]
+fn an_upstream_save_is_copied_once_and_left_where_it_was() {
+    let dir = scratch("import");
+    let (upstream, home) = (dir.join("fishtank"), dir.join("state"));
+    let ours = home.join("fishtanks");
+    fs::create_dir_all(&upstream).unwrap();
+    for name in [
+        "fishtank.ron",
+        "fishtank.00ff.crypt",
+        "fishtank.lock",
+        "update-check",
+    ] {
+        fs::write(upstream.join(name), name).unwrap();
+    }
+    vault::import(&upstream, &home).unwrap();
+    let mut copied: Vec<_> = fs::read_dir(&ours)
+        .unwrap()
+        .map(|entry| entry.unwrap().file_name().into_string().unwrap())
+        .collect();
+    copied.sort();
+    assert_eq!(copied, ["fishtank.00ff.crypt", "fishtank.ron"]);
+    assert!(upstream.join("fishtank.ron").exists());
+
+    fs::write(upstream.join("fishtank.ron"), "later").unwrap();
+    vault::import(&upstream, &home).unwrap();
+    assert_eq!(
+        fs::read_to_string(ours.join("fishtank.ron")).unwrap(),
+        "fishtank.ron"
+    );
+}

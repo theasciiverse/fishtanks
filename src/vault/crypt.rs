@@ -12,7 +12,7 @@ use super::seal::Seal;
 use super::write_atomically;
 use crate::fishes::fish::Fish;
 
-const CRYPT_EXTENSION: &str = "crypt";
+pub(super) const CRYPT_EXTENSION: &str = "crypt";
 const LINE_BREAK: u8 = b'\n';
 const ID_DIGITS: usize = 16;
 const ID_RADIX: u32 = 16;
