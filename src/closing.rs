@@ -54,13 +54,13 @@ mod platform {
     use std::sync::atomic::Ordering;
     use std::thread;
 
-    use signal_hook::consts::{SIGHUP, SIGTERM};
+    use signal_hook::consts::{SIGHUP, SIGINT, SIGQUIT, SIGTERM};
     use signal_hook::iterator::Signals;
 
     const FAREWELL_OVERDUE: i32 = 1;
 
     pub fn listen() {
-        let Ok(mut signals) = Signals::new([SIGHUP, SIGTERM]) else {
+        let Ok(mut signals) = Signals::new([SIGHUP, SIGINT, SIGQUIT, SIGTERM]) else {
             return;
         };
         thread::spawn(move || {
