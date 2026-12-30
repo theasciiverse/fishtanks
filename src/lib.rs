@@ -4,6 +4,7 @@ pub mod casino;
 pub mod cheats;
 pub mod cli;
 pub mod closing;
+pub mod color_depth;
 pub mod colors;
 pub mod commands;
 pub mod consumable;

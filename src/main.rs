@@ -8,6 +8,7 @@ use crossterm::terminal;
 use fishtank::app::App;
 use fishtank::cli::Invocation;
 use fishtank::closing;
+use fishtank::color_depth::ColorDepth;
 use fishtank::keyboard;
 use fishtank::terminal_events::{self, Heard, TerminalEvents};
 use fishtank::vault::Vault;
@@ -70,6 +71,7 @@ fn warn(message: impl Display) {
 fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<()> {
     let events = TerminalEvents::listen();
     let mut last_tick = Instant::now();
+    let depth = ColorDepth::of_this_terminal();
 
     loop {
         let tick_duration = Duration::from_secs_f32(1.0 / app.settings.fps);
@@ -93,7 +95,10 @@ fn run(terminal: &mut ratatui::DefaultTerminal, app: &mut App) -> Result<()> {
             last_tick = Instant::now();
         }
 
-        terminal.draw(|f| app.draw(f))?;
+        terminal.draw(|f| {
+            app.draw(f);
+            depth.fit(f.buffer_mut());
+        })?;
         app.persist_if_due();
 
         if !app.running || closing::requested() {
