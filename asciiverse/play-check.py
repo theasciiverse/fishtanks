@@ -24,9 +24,12 @@ state = pathlib.Path(home, "local" if WINDOWS else "state", "fishtanks")
 env = {k: v for k, v in os.environ.items()
        if not k.startswith(("VTE_", "TERM_PROGRAM", "KITTY_", "WT_", "TMUX", "NO_COLOR"))}
 env.update(HOME=home, USERPROFILE=home, LOCALAPPDATA=os.path.join(home, "local"),
-           APPDATA=os.path.join(home, "roaming"), XDG_STATE_HOME=os.path.join(home, "state"),
+           APPDATA=os.path.join(home, "roaming"),
            XDG_DATA_HOME=os.path.join(home, "data"), TERM="xterm-256color",
            COLORTERM="truecolor", LANG="C.UTF-8")
+env.pop("XDG_STATE_HOME", None)
+if not WINDOWS:  # there the default place is checked
+    env["XDG_STATE_HOME"] = os.path.join(home, "state")
 
 
 class Game:
