@@ -72,6 +72,8 @@ pub use snapshot::{
     FIRST_FISH, FIRST_TANK_NAME, SAVE_VERSION, STARTING_CASH, STARTING_FOOD, SaveFile,
 };
 
+const NEWCOMER_GHOST: &str = "/help lists the commands";
+
 use persistence::Persistence;
 
 const TERMINAL_HEIGHT_DEFAULT: u16 = 24;
@@ -988,6 +990,9 @@ impl App {
     }
 
     fn ghost(&self) -> String {
+        if self.editor.text.is_empty() && self.history.is_empty() && self.active_overlay.is_none() {
+            return NEWCOMER_GHOST.to_string();
+        }
         if self.void_ritual.is_blocking() || !self.editor.text.starts_with('/') {
             return String::new();
         }

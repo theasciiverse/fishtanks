@@ -216,6 +216,7 @@ static COMMAND_NAMES: &[(&str, Clearance)] = &[
     ("fps", Clearance::Player),
     ("freeze", Clearance::Player),
     ("give", Clearance::Debug),
+    ("help", Clearance::Player),
     ("import", Clearance::Player),
     ("index", Clearance::Player),
     ("inventory", Clearance::Player),
@@ -1441,6 +1442,7 @@ pub enum Action {
     ToggleNames,
     ToggleNets,
     ToggleStats,
+    Help,
     Zen,
     ModResource {
         name: String,
@@ -1833,6 +1835,7 @@ pub fn parse(input: &str, fish_names: &[&str], tank_names: &[&str]) -> Action {
         "names" => Action::ToggleNames,
         "nets" => Action::ToggleNets,
         "stats" => Action::ToggleStats,
+        "help" => Action::Help,
         "zen" => Action::Zen,
         "cheat" => Action::Cheat,
         _ => Action::Unknown,
@@ -1872,6 +1875,7 @@ impl Action {
             | ToggleNames
             | ToggleNets
             | ToggleStats
+            | Help
             | Zen
             | Switch(_)
             | Move { .. }

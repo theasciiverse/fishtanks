@@ -32,6 +32,7 @@ use crate::{
         index_query::IndexQuery,
         input_action::{Hold, InputAction, SCROLL_KEYS, classify, hold},
         ledger_overlay::LedgerState,
+        notice::NoticeState,
         shop_overlay::{
             BuyCategory, BuyList, BuyListState, BuyTankPopup, Counter, FishNamePopup, Purchase,
             QtyPopup, QtyTarget, SellConfirm, SellEntry, SellMenuState, ShopPage, ShopState,
@@ -332,6 +333,11 @@ impl App {
             InputAction::Cancel | InputAction::Char('q') => self.close_overlay(),
             _ => {}
         }
+    }
+
+    fn open_help(&mut self) -> bool {
+        self.set_overlay(Overlay::Notice(NoticeState::help()));
+        true
     }
 
     fn open_ledger(&mut self) -> bool {
@@ -2732,6 +2738,7 @@ impl App {
                 self.settings.show_nets = !self.settings.show_nets;
                 true
             }
+            commands::Action::Help => self.open_help(),
             commands::Action::Zen => self.enter_zen(),
             commands::Action::ToggleStats => {
                 self.settings.show_stats = !self.settings.show_stats;

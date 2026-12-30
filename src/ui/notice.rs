@@ -19,6 +19,15 @@ use crate::ui::{
 
 const SET_ASIDE_TITLE: &str = " Save#aside ";
 const SET_ASIDE_TEXT: &str = "fishtank could not read its last save, so a new game has begun. The old save is kept, untouched, at:";
+const HELP_TITLE: &str = " Help#show ";
+const HELP_TEXT: [&str; 6] = [
+    "The bar at the bottom takes commands. TAB completes one, and ↑↓ walk back through the last ones. In a window, the arrows move, ENTER chooses and ESC closes.",
+    "/fish: go fishing. That is where money comes from. Wait, press ↓ once when the rod dips, steer with ←→ and hold ↓ to reel while the block is green.",
+    "/feed: drop food. A heavier fish is worth more. /shop buys food, fishes and tanks, and sells what you caught.",
+    "/index: every fish you own. /inventory shows what you carry, /fishtanks your tanks, /switch and /move go or carry a fish to another tank.",
+    "/dungeon: take four fishes down. /casino bets play money, /toybox keeps the toys you win there.",
+    "/zen: only the water. /names shows the fishes' names. /exit leaves, and the game is saved.",
+];
 const TEXT_W: u16 = 48;
 const TEXT_PAD: u16 = 1;
 const BACKGROUND: Color = Color::Reset;
@@ -37,6 +46,16 @@ impl NoticeState {
         Self {
             title: SET_ASIDE_TITLE,
             paragraphs: vec![SET_ASIDE_TEXT.to_string(), path.display().to_string()],
+            top: 0,
+            room: Cell::new(0),
+            total: Cell::new(0),
+        }
+    }
+
+    pub fn help() -> Self {
+        Self {
+            title: HELP_TITLE,
+            paragraphs: HELP_TEXT.map(str::to_string).to_vec(),
             top: 0,
             room: Cell::new(0),
             total: Cell::new(0),
