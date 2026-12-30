@@ -12,22 +12,6 @@
 
   <p>Fishes swim, eat, grow and do zoomies while you work. Look over now and then.</p>
 
-  <p>
-    <a href="#install"><strong>Install</strong></a>
-    &nbsp;·&nbsp;
-    <a href="#playing">Playing</a>
-    &nbsp;·&nbsp;
-    <a href="https://github.com/daniel-retamal/fishtanks/wiki">Wiki</a>
-    &nbsp;·&nbsp;
-    <a href="CONTRIBUTING.md">Contributing</a>
-  </p>
-
-  <p>
-    <a href="https://github.com/daniel-retamal/fishtanks/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/daniel-retamal/fishtanks?label=release&color=1f6feb" /></a>
-    <a href="#install"><img alt="macOS, Linux and Windows" src="https://img.shields.io/badge/macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-1f6feb" /></a>
-    <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1f6feb" /></a>
-  </p>
-
   <img src="https://raw.githubusercontent.com/daniel-retamal/fishtanks/main/.github/assets/fishtank.gif" alt="The Fishtank: three goldfishes, a nishiki, an aka and a kuro among the kelp" width="900" />
 
 </div>
@@ -42,53 +26,23 @@ Under the calm water there is a game. Go fishing, sell what you catch, buy new f
 
 ## Install
 
-One line, and nothing else to install first.
-
-**macOS and Linux**
-
-```sh
-curl -fsSL https://retam.al/fishtanks/install.sh | sh
-```
-
-**Windows** (PowerShell)
-
-```powershell
-irm https://retam.al/fishtanks/install.ps1 | iex
-```
-
-**Homebrew** (macOS and Linux)
+This is the [Asciiverse](https://asciiverse.sh) edition, for Linux, macOS and
+Windows:
 
 ```sh
-brew install daniel-retamal/tap/fishtanks
+av play fishtanks
 ```
 
-Then open a new terminal and type:
+Daniel Retamal makes the original, with its own downloads, at
+[daniel-retamal/fishtanks](https://github.com/daniel-retamal/fishtanks). What
+differs here is in [PATCHES.md](PATCHES.md): a few plainer words, a `/help`,
+and where the save is.
 
-```sh
-fishtanks
-```
+From a copy of this repository, with [Rust](https://rustup.rs) 1.93 or newer,
+it's `cargo run --release --locked`.
 
-<details>
-<summary>Other ways to get it</summary>
-
-- **Download it yourself.** Every [release](https://github.com/daniel-retamal/fishtanks/releases/latest) has a build for each system: unpack it and run `fishtanks` from wherever you put it.
-- **With Rust.** `cargo install fishtanks` builds it from source.
-
-</details>
-
-### Updating
-
-`fishtanks` tells you when a newer version is out. Then type:
-
-```sh
-fishtanks update
-```
-
-It fetches the new version and swaps it in (with Homebrew it gives you the `brew` line to run instead). Your game carries over.
-
-### What you need
-
-A terminal with colour and Unicode, which is every terminal on macOS and Linux, and [Windows Terminal](https://aka.ms/terminal) on Windows (the default on Windows 11). Any size works down to 40 by 14 cells, though the fishes like room.
+It needs a terminal with color and Unicode, truecolor or 256 colors. Any size
+works down to 40 by 14 cells, though the fishes like room.
 
 ## Playing
 
@@ -108,6 +62,7 @@ The bar at the bottom takes commands. Type `/`, press `Tab` to complete, `↑` a
 | `/casino`                 | Six tables run by Tollomind. Bet cash, or bet a fish's life            |
 | `/toybox`                 | Dress up the Toyfish you won, and look over your collection            |
 | `/dungeon`                | Take four fishes down into the dungeon. `Esc` and the dive waits       |
+| `/help`                   | The most useful commands, on one page                                  |
 | `/zen`                    | Just the water. Any key brings the rest back                           |
 | `/exit`                   | Leave. The game is saved, and it will be there when you come back      |
 
@@ -129,7 +84,7 @@ The [wiki](https://github.com/daniel-retamal/fishtanks/wiki/Fishing) has the lon
 
 ### The casino
 
-Where fished money goes to get stupid. `/casino` opens Tollomind's lobby: Blackjack, Spins with its Pearl Dive, a Pufferfish that puffs until it pops, Bubble Up, the Derby and the Claw, where you win Toyfish to dress up in `/toybox`. Bet cash, or put a fish on the line: it plays for more than it is worth, and it dies if it loses. Every win offers double or nothing, and nothing has a ceiling. The house always wins, except at the Claw, if your hands are steady.
+Where fished money goes. `/casino` opens Tollomind's lobby: Blackjack, Spins with its Pearl Dive, a Pufferfish that puffs until it pops, Bubble Up, the Derby and the Claw, where you win Toyfish to dress up in `/toybox`. Bet cash, or put a fish on the line: it plays for more than it is worth, and it dies if it loses. Every win offers double or nothing, and nothing has a ceiling. The house always wins, except at the Claw, if your hands are steady.
 
 <img src="https://raw.githubusercontent.com/daniel-retamal/fishtanks/main/.github/assets/casino.gif" alt="Bubble Up on the Stupid board: a bubble climbs to the ×1,000 shell and an Absolutely Stupid Win card counts up" width="720" />
 
@@ -171,23 +126,24 @@ You begin with a Fishtank, a few fishes, a little cash and a bag of food. Fishin
 
 ### Your save
 
-The game writes itself down a second after you stop typing, every half minute, and whenever you close it, even by closing the window. It lives in:
-
-| System  | Folder                                        |
-| ------------------------- | ---------------------------------------------------------------------- |
-| Linux   | `~/.local/share/fishtank/`                    |
-| macOS   | `~/Library/Application Support/fishtank/`     |
-| Windows | `%APPDATA%\fishtank\`                         |
+The game writes itself down a second after you stop typing, every half minute, and whenever you close it, even by closing the window. It lives in
+`$XDG_STATE_HOME/fishtanks`, which is `~/.local/state/fishtanks` unless you
+changed it, and on Windows in `%LOCALAPPDATA%\fishtanks`. If you already have a
+game from the original Fishtanks, a copy of it is taken over the first time you
+start this one.
 
 `/export "my-tank.ron"` writes your whole game to a file you can keep or carry to another computer, and `/import "my-tank.ron"` brings it back. The game you replace is set aside, not lost.
 
-### Uninstalling
+### If something goes wrong
 
-`brew uninstall fishtanks` if you used Homebrew. Otherwise delete the `fishtanks` program: `which fishtanks` on macOS and Linux, or `where.exe fishtanks` on Windows, says where it is. Delete the save folder above to let the fishes go too.
+`LOG_LEVEL=info fishtanks 2>fishtanks.log` writes down what happened, and
+`LOG_LEVEL=debug` adds every key and a line a second on where the game is.
 
 ## Contributing
 
-New fishes and new tanks are the contributions this project loves most, and bug reports are always welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+New fishes, new tanks and bugs in the game itself go to the
+[original](https://github.com/daniel-retamal/fishtanks). Trouble with this
+edition goes here.
 
 ## Acknowledgements
 
